@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "document-grounded-rag-chatbot"
+version = "0.1.0"
+description = "A document-grounded RAG chatbot using Mistral and FAISS"
+readme = "README.md"
+requires-python = ">=3.11.9"
+dependencies = [
+    "faiss-cpu",
+    "langchain-community",
+    "langchain-core",
+    "langchain-mistralai",
+    "langchain-text-splitters",
+    "pypdf",
+    "python-dotenv",
+    "streamlit",
+]
+
+[project.scripts]
+rag-chatbot = "rag_chatbot.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
